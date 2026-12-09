@@ -2,13 +2,21 @@
 
 ## Objetivo e escopo
 
-Este diretório reúne os casos de teste, a automação e as evidências de qualidade da API de Currículo. O escopo inicial cobre os endpoints REST existentes, suas respostas HTTP e os dados persistidos no PostgreSQL.
-
-Nesta primeira etapa, o ambiente local e o mapa de endpoints estão documentados. Os casos de teste e a automação serão adicionados nas próximas etapas.
+Este diretório reúne os casos de teste e a automação da API de Currículo. O escopo cobre os endpoints REST existentes, suas respostas HTTP e os dados persistidos no PostgreSQL.
 
 ## Casos de teste
 
-Os 18 casos manuais estão em [`test-cases.md`](./test-cases.md), com pré-condições, passos, resultados esperados e prioridade. Os casos de campos obrigatórios registram a diferença entre o contrato recomendado e o comportamento que a implementação atual permite.
+Os 18 casos estão em [`test-cases.md`](./test-cases.md), com pré-condições, passos, resultados esperados e prioridade. Sete deles têm automação de integração com REST Assured e JUnit 5. Os casos de campos obrigatórios registram a diferença entre o contrato recomendado e o comportamento que a implementação atual permite.
+
+## Executar os testes automatizados
+
+Com o PostgreSQL iniciado conforme as instruções abaixo, execute na pasta `CurriculoApi`:
+
+```bash
+./mvnw test
+```
+
+Os testes iniciam a API em uma porta aleatória, enviam requisições HTTP reais e removem os currículos criados ao final de cada teste. Configure `DATABASE_URL`, `DATABASE_USERNAME` e `DATABASE_PASSWORD` caso não use o banco local padrão.
 
 ## Endpoints mapeados
 
