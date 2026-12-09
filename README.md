@@ -21,7 +21,28 @@ Disponibilizar uma base estruturada para aplicações de currículo e portfólio
 
 ## Como executar
 
-Consulte os arquivos de configuração do projeto para definir as credenciais locais do PostgreSQL. Em seguida, execute a aplicação pelo Maven ou pela IDE Java de sua preferência.
+Pré-requisitos: Java 17, Docker e Docker Compose.
+
+Na raiz do repositório, inicie o PostgreSQL local:
+
+```bash
+docker compose up -d db
+```
+
+Em outro terminal, inicie a API:
+
+```bash
+cd CurriculoApi
+./mvnw spring-boot:run
+```
+
+A API ficará disponível em `http://localhost:8080`. Para parar o banco, execute `docker compose down` na raiz.
+
+As configurações de conexão podem ser sobrescritas pelas variáveis `DATABASE_URL`, `DATABASE_USERNAME` e `DATABASE_PASSWORD`. Os valores padrão são exclusivos para desenvolvimento local; não os use em produção.
+
+## Qualidade e testes
+
+O diretório [`qa/`](./qa/) documenta o escopo de testes da API e como preparar o ambiente local.
 
 ## Competências demonstradas
 
