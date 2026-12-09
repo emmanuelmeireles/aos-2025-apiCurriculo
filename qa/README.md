@@ -6,7 +6,7 @@ Este diretório reúne os casos de teste e a automação da API de Currículo. O
 
 ## Casos de teste
 
-Os 18 casos estão em [`test-cases.md`](./test-cases.md), com pré-condições, passos, resultados esperados e prioridade. Sete deles têm automação de integração com REST Assured e JUnit 5. Os casos de campos obrigatórios registram a diferença entre o contrato recomendado e o comportamento que a implementação atual permite.
+Os 18 casos estão em [`test-cases.md`](./test-cases.md), com pré-condições, passos, resultados esperados e prioridade. Onze deles têm automação de integração com REST Assured e JUnit 5, incluindo validações para `nome` e `email` obrigatórios. O bug que motivou essas validações está documentado em [`bugs/BUG-001-campos-obrigatorios.md`](./bugs/BUG-001-campos-obrigatorios.md).
 
 ## Executar os testes automatizados
 
@@ -17,6 +17,10 @@ Com o PostgreSQL iniciado conforme as instruções abaixo, execute na pasta `Cur
 ```
 
 Os testes iniciam a API em uma porta aleatória, enviam requisições HTTP reais e removem os currículos criados ao final de cada teste. Configure `DATABASE_URL`, `DATABASE_USERNAME` e `DATABASE_PASSWORD` caso não use o banco local padrão.
+
+## Consultas SQL de validação
+
+As consultas somente de leitura em [`sql/validar-curriculos.sql`](./sql/validar-curriculos.sql) verificam contagem, campos nulos/em branco e possíveis duplicidades na tabela `curriculo`. Execute-as somente em um banco autorizado; elas não alteram dados.
 
 ## Endpoints mapeados
 
@@ -29,7 +33,7 @@ Base URL local: `http://localhost:8080`
 | `GET` | `/api/curriculos/getTotal` | Retorna a lista de currículos cadastrados. |
 | `GET` | `/api/curriculos/teste` | Retorna a mensagem `API funcionando!`. |
 
-O modelo atual contém os campos `id`, `nome`, `email` e `telefone`. Os cenários de teste devem refletir o comportamento observado da implementação; regras de validação ainda não estão definidas no modelo.
+O modelo contém os campos `id`, `nome`, `email` e `telefone`. `nome` e `email` são obrigatórios e não podem ser vazios; `telefone` é opcional.
 
 ## Preparar o ambiente local
 

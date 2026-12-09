@@ -42,7 +42,13 @@ As configurações de conexão podem ser sobrescritas pelas variáveis `DATABASE
 
 ## Qualidade e testes
 
-O diretório [`qa/`](./qa/) documenta o escopo de testes da API e como preparar o ambiente local.
+O diretório [`qa/`](./qa/) contém casos de teste documentados, 11 testes automatizados com REST Assured/JUnit 5, consultas SQL de validação em [`qa/sql/validar-curriculos.sql`](./qa/sql/validar-curriculos.sql) e um relatório de bug em [`qa/bugs/`](./qa/bugs/). O workflow do GitHub Actions está configurado para executar a suíte com PostgreSQL a cada push e pull request.
+
+Com o PostgreSQL local iniciado, execute na pasta `CurriculoApi`:
+
+```bash
+./mvnw test
+```
 
 ## Competências demonstradas
 

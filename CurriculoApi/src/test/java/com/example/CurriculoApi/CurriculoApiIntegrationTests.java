@@ -18,6 +18,7 @@ import java.util.UUID;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -126,6 +127,38 @@ class CurriculoApiIntegrationTests {
     }
 
     @Test
+    @DisplayName("TC-API-003: rejeita currículo sem nome")
+    void rejectsCurriculoWithoutName() {
+        String payload = """
+                {"email":"qa-%s@example.test","telefone":"11999990000"}
+                """.formatted(UUID.randomUUID());
+
+        assertInvalidCurriculo(payload);
+    }
+
+    @Test
+    @DisplayName("TC-API-004: rejeita currículo sem e-mail")
+    void rejectsCurriculoWithoutEmail() {
+        assertInvalidCurriculo("""
+                {"nome":"Pessoa QA","telefone":"11999990000"}
+                """);
+    }
+
+    @Test
+    @DisplayName("TC-API-005: rejeita objeto vazio")
+    void rejectsEmptyCurriculo() {
+        assertInvalidCurriculo("{}");
+    }
+
+    @Test
+    @DisplayName("TC-API-006: rejeita campos obrigatórios nulos")
+    void rejectsNullRequiredFields() {
+        assertInvalidCurriculo("""
+                {"nome":null,"email":null,"telefone":null}
+                """);
+    }
+
+    @Test
     @DisplayName("TC-API-015: lista currículos cadastrados")
     void listsCreatedCurriculo() {
         Long id = createCurriculo(validCurriculo());
@@ -143,6 +176,22 @@ class CurriculoApiIntegrationTests {
         boolean containsCreatedCurriculo = curriculos.stream()
                 .anyMatch(curriculo -> ((Number) curriculo.get("id")).longValue() == id);
         assertTrue(containsCreatedCurriculo, "A lista deve incluir o currículo criado pelo teste");
+    }
+
+    private void assertInvalidCurriculo(String payload) {
+        long countBeforeRequest = repository.count();
+
+        given()
+                .port(port)
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(payload)
+                .when()
+                .post(CURRICULOS_ENDPOINT + "/create")
+                .then()
+                .statusCode(400);
+
+        assertEquals(countBeforeRequest, repository.count(),
+                "Uma requisição inválida não deve persistir currículo");
     }
 
     private Long createCurriculo(Map<String, String> payload) {

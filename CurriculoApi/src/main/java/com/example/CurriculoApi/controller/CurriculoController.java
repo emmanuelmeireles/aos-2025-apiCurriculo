@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.example.CurriculoApi.service.CurriculoService;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,7 +19,7 @@ public class CurriculoController {
     CurriculoService curriculoService;
 
     @PostMapping("/create")
-    public ResponseEntity<Curriculo> createCurriculo(@RequestBody Curriculo curriculo) {
+    public ResponseEntity<Curriculo> createCurriculo(@Valid @RequestBody Curriculo curriculo) {
         Curriculo savedCurriculo = curriculoService.saveCurriculo(curriculo);
         return ResponseEntity.ok(savedCurriculo);
     }

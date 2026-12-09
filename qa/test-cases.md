@@ -6,8 +6,7 @@
 - **Prioridade:** P1 = fluxo essencial; P2 = importante; P3 = complementar.
 - Use valores exclusivos por execução (por exemplo, um e-mail com sufixo de data/hora) para não confundir registros.
 - Para os casos de banco vazio, use um banco isolado. Não apague dados de um ambiente compartilhado.
-- **Contrato recomendado para os casos de obrigatoriedade:** `nome` e `email` são obrigatórios; `telefone` é opcional. Confirmar essa regra com o responsável pelo produto antes de tratá-la como requisito definitivo.
-- A implementação atual não tem validações de campos no modelo ou no controller. Assim, os casos que esperam `400` por campos ausentes/nulos são critérios recomendados e devem evidenciar a lacuna atual, não uma validação já existente.
+- `nome` e `email` são obrigatórios e não podem ser nulos, vazios ou conter somente espaços. `telefone` é opcional.
 - A API atualmente responde `200 OK` ao criar um registro; os casos abaixo registram esse comportamento, sem pressupor `201 Created`.
 
 ## Casos
@@ -18,10 +17,10 @@ Os cenários marcados com **Automatizado** têm cobertura em `CurriculoApi/src/t
 | --- | --- | --- | --- | --- | --- |
 | TC-API-001 | Criar currículo com todos os campos válidos (**Automatizado**) | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"nome":"Pessoa QA","email":"qa-<id>@example.test","telefone":"11999990000"}`. | `200 OK`; resposta contém `id` gerado e os três valores enviados. | P1 |
 | TC-API-002 | Criar currículo sem telefone | API e banco disponíveis; telefone é opcional no contrato recomendado. | Enviar `POST /api/curriculos/create` com `{"nome":"Pessoa QA","email":"qa-<id>@example.test"}`. | `200 OK`; resposta contém `id`, `nome` e `email`; `telefone` é nulo ou ausente na representação JSON. | P2 |
-| TC-API-003 | Rejeitar criação sem nome | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"email":"qa-<id>@example.test","telefone":"11999990000"}`. | Contrato recomendado: `400 Bad Request` e nenhum registro persistido. **Gap atual:** não há validação declarada; a implementação pode aceitar e salvar `nome` nulo. | P1 |
-| TC-API-004 | Rejeitar criação sem e-mail | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"nome":"Pessoa QA","telefone":"11999990000"}`. | Contrato recomendado: `400 Bad Request` e nenhum registro persistido. **Gap atual:** não há validação declarada; a implementação pode aceitar e salvar `email` nulo. | P1 |
-| TC-API-005 | Rejeitar objeto sem campos | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{}`. | Contrato recomendado: `400 Bad Request` e nenhum registro persistido. **Gap atual:** a implementação não valida campos obrigatórios e pode aceitar o objeto vazio. | P1 |
-| TC-API-006 | Rejeitar valores nulos para campos obrigatórios | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"nome":null,"email":null,"telefone":null}`. | Contrato recomendado: `400 Bad Request` e nenhum registro persistido. **Gap atual:** não há validação declarada para esses valores. | P2 |
+| TC-API-003 | Rejeitar criação sem nome (**Automatizado**) | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"email":"qa-<id>@example.test","telefone":"11999990000"}`. | `400 Bad Request`; nenhum registro é persistido. | P1 |
+| TC-API-004 | Rejeitar criação sem e-mail (**Automatizado**) | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"nome":"Pessoa QA","telefone":"11999990000"}`. | `400 Bad Request`; nenhum registro é persistido. | P1 |
+| TC-API-005 | Rejeitar objeto sem campos (**Automatizado**) | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{}`. | `400 Bad Request`; nenhum registro é persistido. | P1 |
+| TC-API-006 | Rejeitar valores nulos para campos obrigatórios (**Automatizado**) | API e banco disponíveis. | Enviar `POST /api/curriculos/create` com `{"nome":null,"email":null,"telefone":null}`. | `400 Bad Request`; nenhum registro é persistido. | P2 |
 | TC-API-007 | Rejeitar JSON malformado (**Automatizado**) | API disponível. | Enviar `POST /api/curriculos/create` com corpo `{"nome":`. | `400 Bad Request`; a resposta não deve indicar criação bem-sucedida. | P1 |
 | TC-API-008 | Rejeitar corpo vazio | API disponível. | Enviar `POST /api/curriculos/create` sem corpo. | `400 Bad Request`; nenhum currículo é criado. | P2 |
 | TC-API-009 | Rejeitar tipo inválido para o ID enviado | API disponível. | Enviar `POST /api/curriculos/create` com `{"id":"id-invalido","nome":"Pessoa QA","email":"qa-<id>@example.test","telefone":"11999990000"}`. | `400 Bad Request` por incompatibilidade de tipo; nenhum currículo é criado. | P2 |

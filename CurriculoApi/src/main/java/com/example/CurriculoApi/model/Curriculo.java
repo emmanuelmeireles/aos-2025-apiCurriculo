@@ -2,8 +2,7 @@ package com.example.CurriculoApi.model;
 
 
 import jakarta.persistence.*;
-
-import java.util.List;
+import jakarta.validation.constraints.NotBlank;
 
 
 @Entity
@@ -13,8 +12,12 @@ public class Curriculo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
     private String nome;
+
+    @NotBlank
     private String email;
+
     private String telefone;
 
 
